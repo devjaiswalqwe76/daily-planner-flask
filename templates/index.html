@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Daily Planner</title>
+</head>
+<body>
+    <h1>daily planner diary for students☀️</h1>
+
+    <form method="POST" action="/">
+        <label for="date">Select Date:</label>
+        <input type="date" name="date" value="{{ selected_date }}">
+        <button type="submit">Load</button>
+    </form>
+
+    <table>
+        <tr>
+            <th>Time</th>
+            <th>Task</th>
+            <th>Color</th>
+            <th>Complete</th>
+            <th>Save</th>
+        </tr>
+        {% for task in tasks %}
+        <tr style="background-color: {{ task.color }}">
+            <form method="POST" action="/update/{{ task.id }}">
+                <td>
+                    <select name="time_slot">
+                        {% for slot in ['09:00 AM','10:00 AM','11:00 AM','12:00 PM','01:00 PM','02:00 PM','03:00 PM','04:00 PM','05:00 PM','06:00 PM','07:00 PM','08:00 PM','09:00 PM'] %}
+                           <option value="{{ slot }}" {% if task.time_slot == slot %}selected{% endif %}>{{ slot }}</option>
+                        {% endfor %}
+                     </select>
+                </td>
+                <td>
+                    <input type="text" name="content" value="{{ task.content }}">
+                </td>
+                <td>
+                    <select name="color">
+                        {% for color in ['red','blue','green','yellow','purple','orange','pink','gray','teal','brown'] %}
+                            <option value="{{ color }}" {% if task.color == color %}selected{% endif %}>{{ color }}</option>
+                        {% endfor %}
+                    </select>
+                </td>
+                <td>
+                    <input type="checkbox" name="complete" {% if task.complete %}checked{% endif %}>
+                </td>
+                <td>
+                    <button type="submit">Save</button>
+                </td>
+            </form>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
